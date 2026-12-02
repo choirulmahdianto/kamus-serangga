@@ -1,7 +1,7 @@
 /* Mesin Kamus Istilah Serangga - (c) Choirul Mahdianto, Informasi Serangga. Hak cipta dilindungi. */
 (function(){
 var root=document.getElementById('kamus-serangga');if(!root)return;
-var BASE=root.getAttribute('data-sumber')||'https://choirulmahdianto.github.io/kamus-serangga/';
+var BASE=root.getAttribute('data-sumber')||'https://kamus.informasiserangga.com/';
 var info=document.getElementById('ks-info');if(info)info.textContent='Memuat kamus...';
 fetch(BASE+'data/istilah.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(db){start(db.istilah,db.kategori)}).catch(function(){if(info)info.textContent='Kamus gagal dimuat. Periksa koneksi lalu muat ulang halaman.'});
 function start(D,KAT){
