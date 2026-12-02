@@ -1,7 +1,7 @@
 /* Widget pencarian Kamus Istilah Serangga - (c) Choirul Mahdianto. Hak cipta dilindungi. */
 (function(){
 var w=document.getElementById('kss-w');if(!w)return;
-var SRC=w.getAttribute('data-sumber')||'https://choirulmahdianto.github.io/kamus-serangga/';
+var SRC=w.getAttribute('data-sumber')||'https://kamus.informasiserangga.com/';
 var U=w.getAttribute('data-kamus')||'/p/kamus-istilah-serangga.html';
 var N=null,loading=false;
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
