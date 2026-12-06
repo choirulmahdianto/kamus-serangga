@@ -80,8 +80,19 @@ copy('assets/kamus.css', `${OUT}/assets/kamus.css`);
 copy('assets/kamus.js', `${OUT}/assets/kamus.js`);
 copy('assets/widget.js', `${OUT}/assets/widget.js`);
 
+// tautan ke Identifikasi Serangga: takson yang punya halaman di identifikasi.informasiserangga.com
+// (diambil saat build; bila gagal dimuat, kamus tetap dibangun tanpa tautan ini)
+const IDF = 'https://identifikasi.informasiserangga.com/';
+const idfTakson = new Map(); // nama huruf kecil -> id takson
+try {
+  const tk = process.env.IDF_DATA ? JSON.parse(fs.readFileSync(process.env.IDF_DATA, 'utf8'))
+    : JSON.parse(require('child_process').execFileSync('curl', ['-sfL', '--max-time', '60', IDF + 'data/takson.json'], { encoding: 'utf8', maxBuffer: 1e8 }));
+  for (const [id, t] of Object.entries(tk)) if (t.tingkat !== 'catatan') idfTakson.set(norm(t.kamus || t.nama), id);
+} catch (e) { console.warn('Peringatan: data identifikasi tidak dapat dimuat, tautan identifikasi dilewati.'); }
+for (const it of items) it.x = idfTakson.get(norm(it.t)) || '';
+
 // data untuk aplikasi: tambahkan slug sebagai elemen ke-6
-const dataOut = { judul: db.judul, pemilik: db.pemilik, kategori: KAT, istilah: items.map(i => [i.t, i.p, i.k, i.d, i.r, i.u]) };
+const dataOut = { judul: db.judul, pemilik: db.pemilik, kategori: KAT, istilah: items.map(i => i.x ? [i.t, i.p, i.k, i.d, i.r, i.u, i.x] : [i.t, i.p, i.k, i.d, i.r, i.u]) };
 write(`${OUT}/data/istilah.json`, JSON.stringify(dataOut));
 write(`${OUT}/data/nama.json`, JSON.stringify(items.map(i => [i.t, i.u])));
 
@@ -106,6 +117,7 @@ for (const it of items) {
 <a class="kat" href="${root}kategori/${it.k.toLowerCase()}/">${esc(c[0])}</a>
 <p class="def">${esc(it.d)}</p>
 </article>
+${it.x ? `<h2>Identifikasi</h2><ul class="rel"><li><a href="${IDF}takson/${it.x}.html">Kenali ciri ${esc(it.t)} di Identifikasi Serangga &rarr;</a></li></ul>` : ''}
 ${rel.length ? `<h2>Lihat juga</h2><ul class="rel">${rel.map(x => `<li><a href="${root}istilah/${x.u}/">${esc(x.t)}</a></li>`).join('')}</ul>` : ''}
 ${lain.length ? `<h2>Istilah lain dalam kategori ${esc(c[0])}</h2><ul class="rel">${lain.map(x => `<li><a href="${root}istilah/${x.u}/">${esc(x.t)}</a></li>`).join('')}</ul>` : ''}
 <div class="nav2"><span>${prev ? `&larr; <a href="${root}istilah/${prev.u}/">${esc(prev.t)}</a>` : ''}</span><span><a href="${root}indeks/">Indeks A&ndash;Z</a></span><span>${next ? `<a href="${root}istilah/${next.u}/">${esc(next.t)}</a> &rarr;` : ''}</span></div>`;
@@ -156,9 +168,17 @@ ${keys.map(h => `<h2 id="${h === '#' ? 'angka' : h}">${h}</h2><ul class="rel">${
   urls.unshift('');
 }
 
+// pengalihan lema lama yang diganti nama atau digabung (data: "alias" di istilah.json)
+for (const [lama, baru] of Object.entries(db.alias || {})) {
+  const t = byName.get(baru.toLowerCase()), u = slugOf(lama);
+  if (!t || items.some(i => i.u === u)) continue;
+  const url = `${SITE}/istilah/${t.u}/`;
+  write(`${OUT}/istilah/${u}/index.html`, `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${esc(t.t)} | Kamus Istilah Serangga</title><link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0; url=${url}"><meta name="robots" content="noindex"></head><body><p>Istilah ini kini bernama <a href="${url}">${esc(t.t)}</a>.</p></body></html>`);
+}
+
 write(`${OUT}/404.html`, page({ title: 'Halaman tidak ditemukan - Kamus Istilah Serangga', desc: 'Halaman tidak ditemukan.', rel: '404.html', root: '/', body: `<h1>Halaman tidak ditemukan</h1><p>Coba cari istilahnya lewat kotak pencarian di atas, atau buka <a href="${SITE}/">beranda kamus</a>.</p>` }));
 write(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 write(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 if (fs.existsSync('CNAME')) copy('CNAME', `${OUT}/CNAME`);
 write(`${OUT}/.nojekyll`, '');
-console.log(`Selesai: ${items.length} istilah, ${urls.length} halaman, situs ${SITE}`);
+console.log(`Selesai: ${items.length} istilah, ${urls.length} halaman, ${items.filter(i => i.x).length} bertaut ke identifikasi, situs ${SITE}`);
