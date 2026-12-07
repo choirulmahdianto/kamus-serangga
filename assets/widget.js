@@ -9,7 +9,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 var q=document.getElementById('kss-q'),sug=document.getElementById('kss-sug'),f=document.getElementById('kss-f'),cnt=document.getElementById('kss-n'),sel=-1;
 var waiters=[];
 function load(cb){if(N){cb&&cb();return}if(cb)waiters.push(cb);if(loading)return;loading=true;
-  fetch(SRC+'data/nama.json').then(function(r){return r.json()}).then(function(d){N=d;if(cnt)cnt.textContent=d.length.toLocaleString('id-ID');var w=waiters;waiters=[];w.forEach(function(f){f()})}).catch(function(){loading=false})}
+  fetch(SRC+'data/nama.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){N=d;if(cnt)cnt.textContent=d.length.toLocaleString('id-ID');var w=waiters;waiters=[];w.forEach(function(f){f()})}).catch(function(){loading=false})}
 function show(){
   var raw=q.value.trim(),v=norm(raw);sel=-1;
   if(v.length<2){sug.style.display='none';sug.innerHTML='';return}
