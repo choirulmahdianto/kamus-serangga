@@ -65,6 +65,7 @@ function page({ title, desc, rel, body, jsonld, root }) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:type" content="website"><meta property="og:site_name" content="Kamus Istilah Serangga">
 <link rel="stylesheet" href="${root}assets/halaman.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EWTCLJL9SD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EWTCLJL9SD');</script>
 </head><body>
 <header class="top"><div class="in"><a href="${root}">Kamus Istilah Serangga</a>
 <form action="${root}" method="get"><input name="q" type="search" placeholder="Cari istilah..." aria-label="Cari istilah"><button>Cari</button></form></div></header>
