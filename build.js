@@ -92,8 +92,19 @@ try {
 } catch (e) { console.warn('Peringatan: data identifikasi tidak dapat dimuat, tautan identifikasi dilewati.'); }
 for (const it of items) it.x = idfTakson.get(norm(it.t)) || '';
 
+// tautan ke Pengendalian Hama Dunia: spesies yang punya profil hama utama
+// (diambil saat build; bila gagal dimuat, kamus tetap dibangun tanpa tautan ini)
+const PH = 'https://www.informasiserangga.com/p/pengendalian-hama-dunia.html#';
+const phProfil = new Map(); // nama huruf kecil -> id profil
+try {
+  const pd = process.env.PH_DATA ? JSON.parse(fs.readFileSync(process.env.PH_DATA, 'utf8'))
+    : JSON.parse(require('child_process').execFileSync('curl', ['-sfL', '--max-time', '90', 'https://pengendalian.informasiserangga.com/data/data.json'], { encoding: 'utf8', maxBuffer: 1e8 }));
+  for (const h of pd.hama) for (const n of [h.s, h.s.replace(/ spp\.$/, ''), h.n]) if (!phProfil.has(norm(n))) phProfil.set(norm(n), h.id);
+} catch (e) { console.warn('Peringatan: data pengendalian tidak dapat dimuat, tautan pengendalian dilewati.'); }
+for (const it of items) it.h = phProfil.get(norm(it.t)) || '';
+
 // data untuk aplikasi: tambahkan slug sebagai elemen ke-6
-const dataOut = { judul: db.judul, pemilik: db.pemilik, kategori: KAT, istilah: items.map(i => i.x ? [i.t, i.p, i.k, i.d, i.r, i.u, i.x] : [i.t, i.p, i.k, i.d, i.r, i.u]) };
+const dataOut = { judul: db.judul, pemilik: db.pemilik, kategori: KAT, istilah: items.map(i => i.h ? [i.t, i.p, i.k, i.d, i.r, i.u, i.x, i.h] : i.x ? [i.t, i.p, i.k, i.d, i.r, i.u, i.x] : [i.t, i.p, i.k, i.d, i.r, i.u]) };
 write(`${OUT}/data/istilah.json`, JSON.stringify(dataOut));
 write(`${OUT}/data/nama.json`, JSON.stringify(items.map(i => [i.t, i.u])));
 
@@ -118,6 +129,7 @@ for (const it of items) {
 <a class="kat" href="${root}kategori/${it.k.toLowerCase()}/">${esc(c[0])}</a>
 <p class="def">${esc(it.d)}</p>
 </article>
+${it.h ? `<h2>Pengendalian</h2><ul class="rel"><li><a href="${PH}${it.h}">Cara pengendalian ${esc(it.t)} di Pengendalian Hama Dunia &rarr;</a></li></ul>` : ''}
 ${it.x ? `<h2>Identifikasi</h2><ul class="rel"><li><a href="${IDF}takson/${it.x}.html">Kenali ciri ${esc(it.t)} di Identifikasi Serangga &rarr;</a></li></ul>` : ''}
 ${rel.length ? `<h2>Lihat juga</h2><ul class="rel">${rel.map(x => `<li><a href="${root}istilah/${x.u}/">${esc(x.t)}</a></li>`).join('')}</ul>` : ''}
 ${lain.length ? `<h2>Istilah lain dalam kategori ${esc(c[0])}</h2><ul class="rel">${lain.map(x => `<li><a href="${root}istilah/${x.u}/">${esc(x.t)}</a></li>`).join('')}</ul>` : ''}
@@ -182,4 +194,4 @@ write(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xml
 write(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 if (fs.existsSync('CNAME')) copy('CNAME', `${OUT}/CNAME`);
 write(`${OUT}/.nojekyll`, '');
-console.log(`Selesai: ${items.length} istilah, ${urls.length} halaman, ${items.filter(i => i.x).length} bertaut ke identifikasi, situs ${SITE}`);
+console.log(`Selesai: ${items.length} istilah, ${urls.length} halaman, ${items.filter(i => i.x).length} bertaut ke identifikasi, ${items.filter(i => i.h).length} bertaut ke pengendalian, situs ${SITE}`);

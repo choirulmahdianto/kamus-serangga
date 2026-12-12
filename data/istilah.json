@@ -6004,6 +6004,19 @@
 ["Hama okra","Okra pests","H","Serangga yang menyerang okra, seperti penggerek buah Earias, kutu kebul, dan wereng kapas."],
 ["Hama buncis","Green bean pests","H","Serangga yang menyerang buncis, seperti lalat kacang, kutu daun, dan penggerek polong."],
 ["Hama seledri","Celery pests","H","Serangga yang menyerang seledri, seperti kutu daun, pengorok daun, dan ulat."],
-["Hama sawi","Mustard green pests","H","Serangga yang menyerang sawi, seperti ulat daun kubis, kumbang loncat, dan kutu daun."]
+["Hama sawi","Mustard green pests","H","Serangga yang menyerang sawi, seperti ulat daun kubis, kumbang loncat, dan kutu daun."],
+["Rattus argentiventer","Ricefield rat","J","Tikus sawah; hewan pengerat (bukan serangga) yang menjadi hama utama padi di Indonesia. Dikendalikan secara bersama dengan tanam serempak, sanitasi pematang, dan sistem bubu perangkap.",["Tikus dan burung hantu"]],
+["Rattus tiomanicus","Malaysian field rat","J","Tikus pohon atau tikus kebun; hewan pengerat (bukan serangga) hama utama kelapa sawit yang memakan buah pada tandan. Dikendalikan antara lain dengan burung hantu Tyto alba.",["Tikus dan burung hantu"]],
+["Pomacea canaliculata","Golden apple snail","J","Keong mas; moluska (bukan serangga) asal Amerika Selatan yang memakan bibit padi muda di sawah tergenang.",[]],
+["Achatina fulica","Giant African snail","J","Bekicot; siput darat besar invasif (bukan serangga) yang memakan tanaman muda. Nama ilmiah terbarunya Lissachatina fulica.",[]],
+["Nymphula depunctalis","Rice caseworm","J","Ngengat Crambidae yang ulatnya disebut hama putih; ulat memotong ujung daun padi menjadi tabung dan hidup di dalamnya.",["Hama putih","Nymphula"]],
+["Piezodorus hybneri","Pea stink bug","J","Kepik hijau pucat (Pentatomidae) pengisap polong kedelai sehingga biji keriput dan hampa.",["Piezodorus"]],
+["Polyphagotarsonemus latus","Broad mite","J","Tungau kuning (Tarsonemidae), bukan serangga; membuat daun cabai dan teh menggulung ke bawah dan menebal.",["Tungau kuning"]],
+["Henosepilachna vigintioctopunctata","28-spotted ladybird","J","Kumbang koksi pemakan daun terung, kentang, dan labu; berbeda dengan kumbang koksi predator karena memakan daun.",["Henosepilachna","Epilachna"]],
+["Aulacophora similis","Pumpkin beetle","J","Kumbang daun oranye (oteng-oteng) yang memakan daun dan bunga labu, mentimun, dan melon.",["Aulacophora"]],
+["Tirathaba mundella","Oil palm bunch moth","J","Ngengat Pyralidae yang larvanya menggerek bunga dan buah muda kelapa sawit serta kelapa.",["Tirathaba","Tirathaba rufivena"]],
+["Rhynchophorus vulneratus","Asian palm weevil","J","Kumbang sagu yang umum di Indonesia; kerabat dekat kumbang merah palma Rhynchophorus ferrugineus. Larvanya menggerek batang palma.",["Rhynchophorus","Kumbang sagu","Rhynchophorus ferrugineus"]],
+["Hexamitodera semivelutina","Clove stem borer","J","Kumbang sungut panjang (Cerambycidae) yang larvanya menggerek cabang dan batang cengkeh.",[]],
+["Helopeltis spp.","Mosquito bugs","J","Sebutan untuk beberapa spesies Helopeltis pengisap buah kakao, mete, dan pucuk teh.",["Helopeltis","Helopeltis antonii","Helopeltis theivora","Helopeltis kakao"]]
 ]
 }

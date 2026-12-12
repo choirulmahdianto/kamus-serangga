@@ -10,7 +10,7 @@ var $=function(id){return document.getElementById(id)};
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function slug(s){return 'ks-'+norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-var items=D.map(function(r){var u=r[5]||slug(r[0]).slice(3);return {t:r[0],p:r[1],k:r[2],d:r[3],r:r[4]||[],u:u,x:r[6]||'',id:'ks-'+u,s:norm(r[0]+' '+r[1]+' '+r[3])}});
+var items=D.map(function(r){var u=r[5]||slug(r[0]).slice(3);return {t:r[0],p:r[1],k:r[2],d:r[3],r:r[4]||[],u:u,x:r[6]||'',h:r[7]||'',id:'ks-'+u,s:norm(r[0]+' '+r[1]+' '+r[3])}});
 items.sort(function(a,b){return a.t.localeCompare(b.t,'id',{sensitivity:'base'})});
 var byName={};items.forEach(function(it){byName[norm(it.t)]=it});
 var state={q:'',k:'all'};
@@ -61,6 +61,7 @@ function render(){
       '<h3>'+hl(it.t,state.q.trim())+'</h3><span class="ks-pad">'+hl(it.p,state.q.trim())+'</span>'+
       '<a class="ks-link" href="'+BASE+'istilah/'+it.u+'/" title="Buka halaman istilah ini">halaman &rarr;</a>'+
       (it.x?'<a class="ks-link" href="https://identifikasi.informasiserangga.com/takson/'+it.x+'.html" title="Kenali ciri-cirinya dengan kunci determinasi">identifikasi &rarr;</a>':'')+
+      (it.h?'<a class="ks-link" href="https://www.informasiserangga.com/p/pengendalian-hama-dunia.html#'+it.h+'" title="Cara pengendalian hama ini">pengendalian &rarr;</a>':'')+
       '<p>'+hl(it.d,state.q.trim())+'</p>'+rel+'</article>';
   });
   $('ks-list').innerHTML=html||'<div class="ks-kosong">Istilah tidak ditemukan. Coba kata kunci lain.</div>';
